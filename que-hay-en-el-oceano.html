@@ -7,7 +7,7 @@
 <!--
   PICTURES: put your images in a folder named "img" next to this file, named exactly:
     el-pez  el-tiburon  la-ballena  el-delfin  el-pulpo  la-medusa  la-tortuga-marina
-  (.webp or .png, for example img/el-tiburon.webp). Transparent backgrounds look best.
+  (the images/ or img/ folder, .png or .webp, for example images/el-tiburon.png). Transparent backgrounds look best.
   Until a picture is added, the page shows an emoji in its place.
   BACKGROUND: img/fondo-oceano.webp or .png (wide, 16:9). Until it is added, a drawn ocean shows.
 -->
@@ -321,15 +321,17 @@ const hayHTML=a=>`Hay <span class="art">${a.un}</span> ${a.w}.`;
 const cap=s=>s[0].toUpperCase()+s.slice(1);
 function listSentence(xs){const p=xs.map(a=>`${a.un} ${a.w}`);return `Hay ${p.slice(0,-1).join(', ')} y ${p[p.length-1]}.`;}
 
-/* ---------- pictures: embedded IMG → img/<id>.webp → img/<id>.png → emoji ---------- */
+/* ---------- pictures: embedded IMG → images/<id>.png → img/<id>.png → .webp → emoji ---------- */
+const PIC_TRY=id=>[`images/${id}.png`,`img/${id}.png`,`images/${id}.webp`,`img/${id}.webp`,`images/${id}.png.png`];
 function pic(a,alt){
   const label=alt===false?'':` role="img" aria-label="${esc(alt||a.en)}"`;
-  const src=window.IMG[a.id]||`img/${a.id}.webp`;
+  const src=window.IMG[a.id]||PIC_TRY(a.id)[0];
   return `<div class="pic"${label}><img src="${src}" alt="" data-id="${a.id}" data-try="0"></div>`;
 }
 document.addEventListener('error',e=>{
   const im=e.target;if(!(im instanceof HTMLImageElement)||!im.dataset.id)return;
-  if(im.dataset.try==='0'&&!window.IMG[im.dataset.id]){im.dataset.try='1';im.src=`img/${im.dataset.id}.png`;return;}
+  const n=+im.dataset.try+1,list=PIC_TRY(im.dataset.id);
+  if(!window.IMG[im.dataset.id]&&n<list.length){im.dataset.try=n;im.src=list[n];return;}
   const a=byId(im.dataset.id);const s=document.createElement('span');s.className='emo';s.setAttribute('aria-hidden','true');s.textContent=a?a.emo:'?';im.replaceWith(s);
 },true);
 
@@ -406,7 +408,7 @@ function renderInfo(a){
 (function(){const tryBg=(list)=>{if(!list.length)return;const u=list[0],im=new Image();
   im.onload=()=>{document.querySelectorAll('.scene').forEach(sc=>{sc.style.setProperty('--fondo',`url("${u}")`);sc.classList.add('photo')})};
   im.onerror=()=>tryBg(list.slice(1));im.src=u};
-  tryBg(['img/fondo-oceano.webp','img/fondo-oceano.png','img/fondo-oceano.jpg']);})();
+  tryBg(['images/fondo-oceano.png','img/fondo-oceano.png','images/fondo-oceano.jpg','img/fondo-oceano.jpg','images/fondo-oceano.webp','img/fondo-oceano.webp','images/fondo-oceano.png.png']);})();
 $('scene').addEventListener('click',e=>{
   const b=e.target.closest('.animal');if(!b)return;
   const a=byId(b.dataset.id);seen.add(a.id);b.classList.add('seen');renderInfo(a);
