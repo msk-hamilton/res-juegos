@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Clase de español · Tercer trimestre</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700&family=Lilita+One&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fbf3e4;--card:#fffaf2;--ink:#2b1b3d;--muted:#6b5a70;--line:#eadbc4;--rosa:#c81d6b;--mari:#f2a516;--turq:#0f7f80;--mora:#7a3fa0;
+  --sand:#f6e3bd;--sea:#bfe7ea;--ok:#1d7f48;
+  --shadow:0 2px 0 rgba(43,27,61,.06),0 10px 24px -14px rgba(43,27,61,.45);color-scheme:light}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Lexend",system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.5;font-size:17px}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:4px solid var(--mari);outline-offset:2px}
+.picado{height:52px;background:repeating-linear-gradient(90deg,var(--rosa) 0 84px,transparent 84px 96px,var(--mari) 96px 180px,transparent 180px 192px,var(--turq) 192px 276px,transparent 276px 288px,var(--mora) 288px 372px,transparent 372px 384px);
+  -webkit-mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/14px 100%;mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/14px 100%}
+main{max-width:920px;margin:0 auto;padding:22px 18px 56px}
+.lil{font-family:"Lilita One","Trebuchet MS",sans-serif;font-weight:400}
+h1{font-family:"Lilita One","Trebuchet MS",sans-serif;font-weight:400;font-size:clamp(2.1rem,6vw,2.9rem);line-height:1.05;margin:6px 0 2px}
+h2{font-family:"Lilita One","Trebuchet MS",sans-serif;font-weight:400;font-size:1.7rem;margin:34px 0 10px}
+.sub{color:var(--muted);margin:0 0 6px;font-size:1.1rem}
+.en{color:var(--muted);font-weight:400;font-size:.88em}
+.back{display:inline-block;margin-top:4px;color:var(--turq);font-weight:600}
+
+/* top bar: class picker + passport */
+.top{display:flex;flex-wrap:wrap;gap:14px;align-items:stretch;margin:18px 0 6px}
+.box{background:var(--card);border-radius:20px;box-shadow:var(--shadow);padding:14px 18px}
+.picker{flex:1 1 300px}
+.picker .lab{font-weight:600;margin-bottom:8px}
+.seg{display:flex;gap:8px;flex-wrap:wrap}
+.seg button{border:3px solid var(--line);background:#fff;border-radius:999px;padding:10px 18px;font-weight:700;min-height:48px}
+.seg button[aria-pressed="true"]{border-color:var(--turq);background:var(--turq);color:#fff}
+.pass{flex:1 1 300px;display:flex;align-items:center;gap:14px}
+.pass .big{font-family:"Lilita One","Trebuchet MS",sans-serif;font-size:2.4rem;line-height:1;color:var(--rosa)}
+.pass .stamps{display:flex;gap:4px;flex-wrap:wrap;margin-top:4px}
+.pass .dot{width:24px;height:24px;border-radius:50%;border:2px dashed var(--line);display:grid;place-items:center;font-size:.8rem}
+.pass .dot.on{border:2px solid var(--ok);background:#e1f3e8;color:var(--ok);font-weight:700}
+
+/* route */
+.route{display:grid;gap:16px;position:relative}
+.stop{display:grid;grid-template-columns:76px 1fr;gap:16px;background:var(--card);border-radius:22px;box-shadow:var(--shadow);padding:16px 18px;border-left:12px solid var(--c,var(--turq));position:relative}
+.stop.now{outline:4px solid var(--mari);outline-offset:2px}
+.emo{width:76px;height:76px;border-radius:20px;background:var(--bgc,var(--sea));display:grid;place-items:center;font-size:2.4rem;flex:none}
+.stop .head{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 12px}
+.stop .num{font-weight:700;color:var(--c,var(--turq));font-size:.95rem;text-transform:uppercase;letter-spacing:.04em}
+.stop h3{margin:0;font-family:"Lilita One","Trebuchet MS",sans-serif;font-weight:400;font-size:1.65rem;line-height:1.1;width:100%}
+.stop .badge{background:var(--mari);color:var(--ink);font-weight:700;border-radius:999px;padding:2px 12px;font-size:.9rem}
+.stop .date{color:var(--muted);font-size:.95rem}
+.say{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:8px 0 4px;font-weight:600;font-size:1.1rem}
+.sp{border:2px solid var(--turq);background:#dcf1f0;color:var(--turq);border-radius:999px;width:42px;height:42px;display:inline-grid;place-items:center;font-size:1.05rem;padding:0;flex:none}
+.what{color:var(--muted);margin:2px 0 10px}
+.acts{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.tag{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:6px 14px;font-weight:700;font-size:.95rem;border:2px solid var(--line);background:#fff}
+.tag.listen{border-color:#9fd3d4}
+.tag.speak{border-color:#e7a9c6}
+.tag.play{border-color:#f5cf86}
+a.go{display:inline-flex;align-items:center;gap:8px;text-decoration:none;background:var(--rosa);color:#fff;border-radius:999px;padding:10px 20px;font-weight:700;min-height:48px}
+a.go:hover{filter:brightness(1.08)}
+.soon{display:inline-flex;align-items:center;border-radius:999px;padding:10px 18px;font-weight:600;color:var(--muted);background:#f1e9dc;min-height:48px}
+.stamp{border:3px dashed var(--line);background:#fff;border-radius:999px;padding:8px 16px;font-weight:700;min-height:48px;margin-left:auto}
+.stamp[aria-pressed="true"]{border-style:solid;border-color:var(--ok);background:#e1f3e8;color:var(--ok)}
+.break{text-align:center;font-weight:700;color:var(--muted);background:repeating-linear-gradient(45deg,#fff 0 12px,#f6eedf 12px 24px);border-radius:18px;padding:12px}
+.extra{background:#fff;border:2px dashed var(--line);border-radius:18px;padding:10px 16px;color:var(--muted)}
+.extra b{color:var(--ink)}
+
+/* phrases */
+.phrases{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.phrase{display:flex;align-items:center;gap:12px;background:var(--card);border-radius:18px;box-shadow:var(--shadow);padding:12px 14px;border:0;text-align:left;width:100%;min-height:70px}
+.phrase b{display:block;font-size:1.15rem}
+.phrase .en{display:block}
+.note{color:var(--muted);font-size:.95rem}
+details.teacher{margin-top:34px;background:var(--card);border-radius:18px;box-shadow:var(--shadow);padding:12px 18px}
+details.teacher summary{font-weight:700;cursor:pointer;min-height:36px}
+details.teacher table{width:100%;border-collapse:collapse;margin-top:8px;font-size:.95rem}
+details.teacher th,details.teacher td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+@media (max-width:560px){
+  .stop{grid-template-columns:1fr}
+  .emo{width:60px;height:60px;font-size:2rem}
+  .stamp{margin-left:0}
+}
+</style>
+</head>
+<body>
+<div class="picado" aria-hidden="true"></div>
+<main>
+  <a class="back" href="index.html">◀ Clase de español</a>
+  <h1>Tercer trimestre 🏖️</h1>
+  <p class="sub">De la playa al almuerzo <span class="en">· From the beach to lunch</span></p>
+
+  <div class="top">
+    <div class="box picker">
+      <div class="lab">¿Cuál es tu clase? <span class="en">Which class are you in?</span></div>
+      <div class="seg" role="group" aria-label="Choose your class">
+        <button data-cls="A" aria-pressed="false">Resource A <span class="en" style="color:inherit">(lunes)</span></button>
+        <button data-cls="B" aria-pressed="false">Resource B <span class="en" style="color:inherit">(jueves)</span></button>
+      </div>
+    </div>
+    <div class="box pass" aria-live="polite">
+      <div class="big" id="passNum">0/8</div>
+      <div>
+        <b>Mi pasaporte</b> <span class="en">My passport</span>
+        <div class="stamps" id="passDots" aria-hidden="true"></div>
+        <div class="note" style="margin:2px 0 0">Finish a lesson, then press <b>¡Lo hice!</b> to get a stamp.</div>
+      </div>
+    </div>
+  </div>
+
+  <h2>La ruta <span class="en" style="font-family:Lexend,sans-serif;font-size:1rem">· Our route this quarter</span></h2>
+  <div class="route" id="route"></div>
+
+  <h2>Frases de la clase <span class="en" style="font-family:Lexend,sans-serif;font-size:1rem">· Use these every class</span></h2>
+  <div class="phrases" id="phrases"></div>
+
+</main>
+
+<script>
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+/* ---------- the quarter ---------- */
+const TYPES={
+  listen:{icon:'🎧',es:'Escuchar',en:'Listening'},
+  speak:{icon:'🗣️',es:'Hablar',en:'Speaking'},
+  play:{icon:'🎮',es:'Juego',en:'Game'}
+};
+const LESSONS=[
+  {n:1,emo:'🏖️',c:'#0f7f80',bg:'#bfe7ea',es:'En la playa',en:'At the beach',say:'Veo el mar. Veo una concha.',
+   what:'Explore a beach scene and say what you see.',type:'listen',file:'en-la-playa.html',A:'2027-01-25',B:'2027-01-28'},
+  {n:2,emo:'🎒',c:'#f2a516',bg:'#fde9c2',es:'Mi bolsa de playa',en:'My beach bag',say:'Quiero una toalla. Hay muchas conchas.',
+   what:'Pack your beach bag and count shells: muchas or pocas?',type:'play',file:'mi-bolsa-de-playa.html',A:'2027-02-01',B:'2027-02-04'},
+  {n:3,emo:'❓',c:'#7a3fa0',bg:'#eadcf3',es:'¿Qué es? ¿Dónde está?',en:'What is it? Where is it?',say:'¿Qué es? Es una toalla. ¿Dónde está? Está aquí.',
+   what:'Show an object on camera. Your partner asks what it is and where it is.',type:'speak',file:'que-es-donde-esta.html',A:'2027-02-08',B:'2027-02-11'},
+  {extra:true,B:'2027-02-18',es:'Día de práctica',en:'Practice day (Resource B)',what:'Play the beach bag game again.',file:'mi-bolsa-de-playa.html'},
+  {n:4,emo:'📦',c:'#c81d6b',bg:'#f9dbe8',es:'Arriba, abajo, dentro, fuera',en:'Up, down, inside, outside',say:'La concha está dentro de la bolsa.',
+   what:'Learn where things are. Listen and find them.',type:'listen',file:'arriba-abajo.html',A:'2027-02-22',B:'2027-02-25'},
+  {n:5,emo:'🔍',c:'#0f7f80',bg:'#bfe7ea',es:'¡Busca y encuentra!',en:'Hide and find',say:'¿Dónde está la pelota? Está fuera de la caja.',
+   what:'Follow the clues to find hidden things in a room.',type:'play',file:'busca-y-encuentra.html',A:'2027-03-01',B:'2027-03-04'},
+  {n:6,emo:'🤔',c:'#f2a516',bg:'#fde9c2',es:'Palabras que nos sorprenden',en:'Tricky lookalike words',say:'¿Es sopa? No, es jabón.',
+   what:'Some words look like English but mean something else. Don’t get tricked!',type:'speak',file:'palabras-sorpresa.html',A:'2027-03-08',B:'2027-03-11'},
+  {n:7,emo:'🍎',c:'#7a3fa0',bg:'#eadcf3',es:'Mi almuerzo',en:'My lunch',say:'Me gusta el arroz. Me gusta la manzana.',
+   what:'Build a lunch and say what you like.',type:'listen',file:'mi-almuerzo.html',A:'2027-03-15',B:'2027-03-18'},
+  {brk:true},
+  {n:8,emo:'💬',c:'#c81d6b',bg:'#f9dbe8',es:'¿Te gusta…?',en:'Do you like…? + review',say:'¿Te gusta el queso? Sí, me gusta. / No, no me gusta.',
+   what:'Interview a partner about lunch, then present your lunch.',type:'speak',file:'te-gusta.html',A:'2027-04-05',B:'2027-04-08'}
+];
+const REAL=LESSONS.filter(l=>l.n);
+const PHRASES=[
+  {es:'Ayuda, por favor.',en:'Help, please.',emo:'🙋'},
+  {es:'Otra vez, por favor.',en:'Again, please.',emo:'🔁'},
+  {es:'No entiendo.',en:'I don’t understand.',emo:'🤷'},
+  {es:'¿Puedo ir al baño?',en:'May I go to the bathroom?',emo:'🚻'},
+  {es:'Gracias.',en:'Thank you.',emo:'😊'}
+];
+
+/* ---------- storage ---------- */
+const store={get(k,d){try{const v=localStorage.getItem('q3.'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('q3.'+k,JSON.stringify(v))}catch(e){}}};
+let cls=store.get('cls',null);
+let stamps=store.get('stamps',{});
+
+/* ---------- speech ---------- */
+let esVoice=null;
+function pickVoice(){if(!('speechSynthesis' in window))return;const v=speechSynthesis.getVoices();esVoice=v.find(x=>/^es[-_](MX|US)/i.test(x.lang))||v.find(x=>/^es/i.test(x.lang))||null;}
+if('speechSynthesis' in window){pickVoice();speechSynthesis.onvoiceschanged=pickVoice;}
+function speak(t){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);if(esVoice){u.voice=esVoice;u.lang=esVoice.lang;}else u.lang='es-MX';u.rate=.85;speechSynthesis.speak(u);}catch(e){}}
+
+/* ---------- dates ---------- */
+const today=new Date().toLocaleDateString('en-CA');
+const fmt=d=>new Date(d+'T12:00').toLocaleDateString('es-MX',{weekday:'long',day:'numeric',month:'long'});
+const fmtEn=d=>new Date(d+'T12:00').toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'});
+function currentN(){
+  if(!cls)return null;
+  const up=REAL.filter(l=>l[cls]>=today);
+  return up.length?up[0].n:null;
+}
+
+/* ---------- render ---------- */
+function render(){
+  document.querySelectorAll('.seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.cls===cls));
+  const now=currentN();
+  $('route').innerHTML=LESSONS.map(l=>{
+    if(l.brk)return `<div class="break">🌴 Vacaciones de primavera · Spring break · Mar 22 – Apr 4</div>`;
+    if(l.extra){ if(cls==='A')return ''; return `<div class="extra"><b>${esc(l.es)}</b> · ${esc(l.en)} · ${fmtEn(l.B)}<br>${esc(l.what)} ${found[l.file]===true?`<a href="${l.file}">Open the game ▶</a>`:''}</div>`;}
+    const t=TYPES[l.type],d=cls?l[cls]:null;
+    const isNow=l.n===now,isToday=d===today;
+    return `<article class="stop ${isNow?'now':''}" style="--c:${l.c};--bgc:${l.bg}" aria-label="Lección ${l.n}: ${esc(l.es)}">
+      <div class="emo" aria-hidden="true">${l.emo}</div>
+      <div>
+        <div class="head"><span class="num">Lección ${l.n}</span>${isNow?`<span class="badge">${isToday?'¡Hoy!':'Próxima clase'}</span>`:''}
+          <span class="date">${d?esc(fmt(d)):`A: ${fmtEn(l.A)} · B: ${fmtEn(l.B)}`}</span>
+          <h3>${esc(l.es)} <span class="en" style="font-family:Lexend,sans-serif;font-size:1rem">${esc(l.en)}</span></h3></div>
+        <div class="say">“${esc(l.say)}” <button class="sp" data-say="${esc(l.say)}" aria-label="Listen">🔊</button></div>
+        <p class="what">${esc(l.what)}</p>
+        <div class="acts">
+          <span class="tag ${l.type}">${t.icon} ${t.es} <span class="en">${t.en}</span></span>
+          <span class="golink" data-file="${l.file}"><span class="soon">Próximamente · Coming soon</span></span>
+          <button class="stamp" data-n="${l.n}" aria-pressed="${!!stamps[l.n]}">${stamps[l.n]?'✓ ¡Lo hice!':'¡Lo hice! <span class="en">I did it</span>'}</button>
+        </div>
+      </div></article>`;
+  }).join('');
+  const got=REAL.filter(l=>stamps[l.n]).length;
+  $('passNum').textContent=`${got}/${REAL.length}`;
+  $('passDots').innerHTML=REAL.map(l=>`<span class="dot ${stamps[l.n]?'on':''}">${stamps[l.n]?'✓':l.n}</span>`).join('');
+  checkFiles();
+}
+$('phrases').innerHTML=PHRASES.map(p=>`<button class="phrase" data-say="${esc(p.es)}"><span style="font-size:1.8rem" aria-hidden="true">${p.emo}</span><span><b>${esc(p.es)}</b><span class="en">${esc(p.en)}</span></span><span class="sp" style="margin-left:auto" aria-hidden="true">🔊</span></button>`).join('');
+
+/* lesson buttons switch on when the page exists on the site */
+const found={};
+function checkFiles(){
+  document.querySelectorAll('.golink').forEach(el=>{
+    const f=el.dataset.file;
+    const on=()=>{el.innerHTML=`<a class="go" href="${f}">Abrir <span style="font-weight:400">· Open</span> ▶</a>`;};
+    if(found[f]===true){on();return;}
+    if(found[f]===false||found[f]==='wait'||location.protocol==='file:')return;
+    found[f]='wait';fetch(f,{method:'HEAD',cache:'no-store'}).then(r=>{found[f]=r.ok;if(r.ok)render();}).catch(()=>{found[f]=false;});
+  });
+}
+
+document.addEventListener('click',e=>{
+  const s=e.target.closest('[data-say]');if(s){speak(s.dataset.say);return;}
+  const c=e.target.closest('.seg button');if(c){cls=c.dataset.cls;store.set('cls',cls);render();return;}
+  const st=e.target.closest('.stamp');if(st){const n=st.dataset.n;stamps[n]=!stamps[n];if(!stamps[n])delete stamps[n];store.set('stamps',stamps);render();
+    const again=document.querySelector(`.stamp[data-n="${n}"]`);if(again)again.focus();}
+});
+render();
+</script>
+</body>
+</html>

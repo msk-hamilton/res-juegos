@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Tercer trimestre · Teacher plan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700&family=Lilita+One&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fbf3e4;--card:#fffaf2;--ink:#2b1b3d;--muted:#6b5a70;--line:#eadbc4;--rosa:#c81d6b;--mari:#f2a516;--turq:#0f7f80;--mora:#7a3fa0;--ok:#1d7f48;
+  --shadow:0 2px 0 rgba(43,27,61,.06),0 10px 24px -14px rgba(43,27,61,.45);color-scheme:light}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Lexend",system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.5;font-size:16px}
+button{font:inherit;color:inherit;cursor:pointer}
+a{color:var(--turq);font-weight:600}
+:focus-visible{outline:4px solid var(--mari);outline-offset:2px}
+.picado{height:44px;background:repeating-linear-gradient(90deg,var(--rosa) 0 84px,transparent 84px 96px,var(--mari) 96px 180px,transparent 180px 192px,var(--turq) 192px 276px,transparent 276px 288px,var(--mora) 288px 372px,transparent 372px 384px);
+  -webkit-mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/14px 100%;mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/14px 100%}
+main{max-width:1000px;margin:0 auto;padding:20px 18px 56px}
+h1{font-family:"Lilita One","Trebuchet MS",sans-serif;font-weight:400;font-size:clamp(1.9rem,5vw,2.6rem);line-height:1.05;margin:4px 0}
+h2{font-family:"Lilita One","Trebuchet MS",sans-serif;font-weight:400;font-size:1.6rem;margin:30px 0 10px}
+.sub{color:var(--muted);margin:0}
+.flag{display:inline-block;background:var(--mora);color:#fff;border-radius:999px;padding:3px 12px;font-weight:700;font-size:.85rem;margin-bottom:6px}
+.card{background:var(--card);border-radius:20px;box-shadow:var(--shadow);padding:16px 20px}
+.links{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.links a{background:#fff;border:2px solid var(--line);border-radius:999px;padding:8px 16px;text-decoration:none;color:var(--ink)}
+.links a:hover{border-color:var(--turq)}
+table{width:100%;border-collapse:collapse;font-size:.95rem}
+th,td{text-align:left;padding:8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--muted);font-weight:600}
+tr.now td{background:#fff3d6}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:4px 0 12px}
+.bar button{border:2px solid var(--line);background:#fff;border-radius:999px;padding:8px 14px;font-weight:600;min-height:42px}
+.bar button[aria-pressed="true"]{background:var(--turq);border-color:var(--turq);color:#fff}
+
+details.lesson{background:var(--card);border-radius:20px;box-shadow:var(--shadow);margin:14px 0;border-left:10px solid var(--c,var(--turq))}
+details.lesson>summary{list-style:none;cursor:pointer;padding:14px 18px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+details.lesson>summary::-webkit-details-marker{display:none}
+details.lesson>summary .emo{font-size:2rem}
+details.lesson>summary .t{font-family:"Lilita One","Trebuchet MS",sans-serif;font-size:1.45rem;line-height:1.1}
+details.lesson>summary .d{color:var(--muted);font-size:.92rem}
+details.lesson>summary .tag{margin-left:auto;border:2px solid var(--line);background:#fff;border-radius:999px;padding:4px 12px;font-weight:700;font-size:.9rem}
+details.lesson>summary .chev{font-weight:700;color:var(--muted)}
+details.lesson[open]>summary .chev{transform:rotate(90deg)}
+.body{padding:0 20px 18px;display:grid;gap:14px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:760px){.grid2{grid-template-columns:1fr}}
+.panel{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.panel h4{margin:0 0 6px;font-size:.95rem;text-transform:uppercase;letter-spacing:.04em;color:var(--c,var(--turq))}
+.panel ul,.panel ol{margin:0;padding-left:20px}
+.panel li{margin:3px 0}
+.vocab{display:flex;flex-wrap:wrap;gap:6px}
+.vocab span{background:#f6eedf;border-radius:10px;padding:4px 10px}
+.vocab b{font-weight:600}
+.flow td:first-child{white-space:nowrap;color:var(--muted);font-weight:600;width:90px}
+.script{background:#fbf7ef;border-left:4px solid var(--c,var(--turq));border-radius:10px;padding:10px 14px;font-size:1.02rem}
+.script p{margin:2px 0}
+.fun{background:#fff3d6;border-radius:14px;padding:10px 14px}
+.muted{color:var(--muted)}
+.copy{border:2px solid var(--line);background:#fff;border-radius:999px;padding:4px 12px;font-size:.85rem;font-weight:600;float:right}
+.status{font-weight:700;font-size:.85rem}
+.status.on{color:var(--ok)} .status.off{color:var(--muted)}
+.btns{display:flex;gap:10px;flex-wrap:wrap}
+.btns button{border:2px solid var(--line);background:#fff;border-radius:999px;padding:8px 14px;font-weight:600}
+@media print{.picado,.bar,.btns,.links,.copy{display:none}details.lesson{break-inside:avoid;box-shadow:none;border:1px solid #ccc}body{background:#fff}}
+</style>
+</head>
+<body>
+<div class="picado" aria-hidden="true"></div>
+<main>
+  <span class="flag">Teacher page · not linked for students</span>
+  <h1>Tercer trimestre · Teacher plan</h1>
+  <p class="sub">De la playa al almuerzo · Resource A (Mondays) and Resource B (Thursdays) · 45–50 minutes</p>
+  <div class="links">
+    <a href="trimestre-3.html">👀 Student page</a>
+    <a href="asistencia.html">📋 Pasar lista</a>
+    <a href="index.html">🏠 Clase de español</a>
+  </div>
+
+  <h2>Calendar</h2>
+  <div class="card">
+    <div class="bar" role="group" aria-label="Highlight class">
+      <span class="muted">Highlight next class for:</span>
+      <button data-cls="A" aria-pressed="false">Resource A</button>
+      <button data-cls="B" aria-pressed="false">Resource B</button>
+    </div>
+    <table>
+      <thead><tr><th>Lesson</th><th>Resource A</th><th>Resource B</th><th>End of class</th><th>Lesson page</th></tr></thead>
+      <tbody id="cal"></tbody>
+    </table>
+    <p class="muted" style="margin:10px 0 0">No school: Jan 18, Feb 15 · Spring break: Mar 22 – Apr 4 · Quarter 3 begins Jan 25 and ends Apr 9.<br>
+    Resource A has 8 classes. Resource B has 9, so Feb 18 is a Resource B practice day.</p>
+  </div>
+
+  <h2>Every class</h2>
+  <div class="card">
+    <table class="flow">
+      <tr><td>0–5 min</td><td><b>Pasar lista</b> on the roll call page. Students say one <b>frase de la clase</b> when they arrive.</td></tr>
+      <tr><td>5–10</td><td><b>Sonidos</b> warm-up from the textbook (listed in each lesson). Echo, clap the beats, then a quick "say it smoothly."</td></tr>
+      <tr><td>10–20</td><td><b>Mira y di:</b> introduce the new words with pictures. Students echo, then point.</td></tr>
+      <tr><td>20–30</td><td><b>Leemos y conversamos:</b> read the textbook story together and answer the check questions.</td></tr>
+      <tr><td>30–40</td><td><b>Practice or game</b> (see each lesson).</td></tr>
+      <tr><td>40–50</td><td><b>End-of-class activity:</b> 🎧 listening + Microsoft Form, 🗣️ breakout pairs + present, or 🎮 HTML game.</td></tr>
+    </table>
+    <p class="muted" style="margin:10px 0 0"><b>Frases de la clase</b> (on the student page with audio): Ayuda, por favor · Otra vez, por favor · No entiendo · ¿Puedo ir al baño? · Gracias</p>
+    <p class="muted" style="margin:6px 0 0"><b>Engagement ideas that work every class:</b> team points on screen (+1 for answering in Spanish), "camera props" (students grab a real object from home), and a mystery picture to reveal at the start.</p>
+  </div>
+
+  <h2>Lessons</h2>
+  <div class="btns"><button id="openAll">Open all</button><button id="closeAll">Close all</button><button onclick="window.print()">🖨️ Print</button></div>
+  <div id="lessons"></div>
+</main>
+
+<script>
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const TYPES={listen:'🎧 Listening',speak:'🗣️ Speaking',play:'🎮 Game'};
+
+const L=[
+{n:1,emo:'🏖️',c:'#0f7f80',es:'En la playa',en:'At the beach',type:'listen',file:'en-la-playa.html',A:'2027-01-25',B:'2027-01-28',
+ goals:['I can identify things at the beach.','I can say something I see: Veo ___.','I can ask for help or repetition in Spanish.'],
+ vocab:[['la playa','beach'],['el mar','sea'],['la arena','sand'],['la concha','shell'],['la ola','wave'],['Veo…','I see…']],
+ phr:[['Ayuda, por favor.','Help, please.'],['Otra vez, por favor.','Again, please.'],['No entiendo.','I don’t understand.']],
+ book:'Grade 1 book: Week 19, pages 43–44 (En la playa). Class phrases: Week 26, pages 57–58.',
+ sound:'playa → PLA-ya. Clap two beats. Then try concha (CON-cha).',
+ practice:'Share a beach picture. Students take turns pointing and saying Veo ___. Introduce the class phrases and practice them: say a word too fast on purpose so students have to ask "Otra vez, por favor."',
+ end:'🎧 Play the recording. Students answer the Microsoft Form.',
+ script:['Hola. Me llamo Lía.','Estoy en la playa.','Veo el mar.','Veo la arena.','Veo dos conchas.','Veo una ola.'],
+ form:['What does Lía see first? (el mar)','How many shells does she see? (2)','Which picture shows la arena?','What is la ola? (a wave)'],
+ fun:'Start with a mystery photo: zoom in on a shell and have students guess what it is before you reveal the beach.',
+ grade:'Classwork'},
+{n:2,emo:'🎒',c:'#f2a516',es:'Mi bolsa de playa',en:'My beach bag + muchos/pocos',type:'play',file:'mi-bolsa-de-playa.html',A:'2027-02-01',B:'2027-02-04',
+ goals:['I can name beach items.','I can ask for an item with Quiero ___.','I can say if there are many or few: muchas, pocas.'],
+ vocab:[['la toalla','towel'],['el cubo','bucket'],['el sombrero','hat'],['la ola','wave'],['Quiero…','I would like…'],['muchas conchas','many shells'],['pocas conchas','few shells'],['muchos cubos','many buckets'],['pocos cubos','few buckets']],
+ book:'Grade 1 book: Week 20, pages 45–46 (Mi bolsa de playa) and Week 21, pages 47–48 (Muchos y pocos).',
+ sound:'toalla → to-A-lla (three beats). muchos → MU-chos (clear ch).',
+ practice:'Quick review of Lesson 1 words with a picture. Then each student asks you for an item: "Quiero una toalla, por favor." You answer "Aquí tienes."',
+ end:'🎮 Students play the beach bag game: pack the bag with Quiero…, then count shells and decide muchas or pocas.',
+ fun:'Team race: show two piles of shells for 5 seconds. First team to say "Hay muchas conchas" or "Hay pocas conchas" correctly gets a point.',
+ grade:'Homework'},
+{n:3,emo:'❓',c:'#7a3fa0',es:'¿Qué es? ¿Dónde está?',en:'What is it? Where is it?',type:'speak',file:'que-es-donde-esta.html',A:'2027-02-08',B:'2027-02-11',
+ goals:['I can ask what an object is.','I can ask where an object is.','I can answer: Es un/una ___. Está aquí.'],
+ vocab:[['¿Qué es?','What is it?'],['Es un / Es una…','It is a…'],['¿Dónde está?','Where is it?'],['Está aquí.','It is here.'],['el libro','book']],
+ book:'Grade 1 book: Week 25, pages 55–56.',
+ sound:'dónde → DÓN-de. Give the first beat more weight.',
+ practice:'Mystery bag: hold an item partly hidden behind your back. Students ask "¿Qué es?" Reveal it: "Es una toalla." Then hide it in plain sight on camera and have students ask "¿Dónde está?"',
+ end:'🗣️ Breakout pairs. Each student brings 2 objects to the camera (a beach item or school item). Partner asks ¿Qué es? and ¿Dónde está? Back in the main room, each student presents one object.',
+ script:['A: ¿Qué es?','B: Es un libro.','A: ¿Dónde está?','B: Está aquí.','A: ¡Gracias!'],
+ fun:'"What’s in my hand?" Students guess with Es un/una ___ before you open your hand. A correct guess earns a team point.',
+ grade:'Participation'},
+{extra:true,B:'2027-02-18',es:'Resource B practice day',plan:'Replay the beach bag game (Lesson 2), then a quick ¿Qué es? round with camera props. Good day for catch-up or make-up work.'},
+{n:4,emo:'📦',c:'#c81d6b',es:'Arriba, abajo, dentro, fuera',en:'Up, down, inside, outside',type:'listen',file:'arriba-abajo.html',A:'2027-02-22',B:'2027-02-25',
+ goals:['I can follow simple position clues.','I can say where something is: Está dentro / fuera / arriba / abajo.'],
+ vocab:[['arriba','up / above'],['abajo','down / below'],['dentro (de)','inside'],['fuera (de)','outside'],['la pelota','ball'],['la caja','box'],['¿Dónde está la pelota?','Where is the ball?']],
+ book:'Level 2 book: Week 22, pages 71–73.',
+ sound:'Level 2 page 73: ge, gi, gue, gui (gente, girasol, guitarra).',
+ practice:'Use a real box and ball (or a cup and a coin) on camera. Move it and ask ¿Dónde está? Students answer Está dentro / fuera / arriba / abajo. Then reuse Lesson 2: "La concha está dentro de la bolsa."',
+ end:'🎧 Play the recording. Students answer the Microsoft Form by choosing the matching picture.',
+ script:['¿Dónde está la pelota?','La pelota está arriba.','Ahora está abajo.','La pelota está dentro de la caja.','La concha está fuera de la bolsa.'],
+ form:['Where is the ball first? (arriba)','Where is the ball next? (abajo)','Which picture shows the ball dentro de la caja?','Is the shell inside or outside the bag? (fuera)'],
+ fun:'"Simón dice" with positions: students hold a pen arriba, abajo, or inside a cup on camera.',
+ grade:'Classwork'},
+{n:5,emo:'🔍',c:'#0f7f80',es:'¡Busca y encuentra!',en:'Hide and find',type:'play',file:'busca-y-encuentra.html',A:'2027-03-01',B:'2027-03-04',
+ goals:['I can follow position clues to find an object.','I can give a clue: Está dentro de ___.'],
+ vocab:[['Review: arriba, abajo, dentro, fuera'],['¿Qué es?'],['¿Dónde está?'],['Beach items from Lessons 1–2']],
+ book:'Level 2 book: Week 22 review. Grade 1 Week 25 (¿Dónde está?).',
+ sound:'Level 2 page 70: ga, go, gu (gato, gota, gusano).',
+ practice:'Hide a small object somewhere in your room on camera before class. Students ask yes/no questions: "¿Está dentro de la caja?" You answer Sí / No.',
+ end:'🎮 Students play the hide-and-find game: read the clues and find the hidden items.',
+ fun:'Students take turns hiding an object in their own room. The class asks ¿Dónde está? until someone guesses.',
+ grade:'Homework'},
+{n:6,emo:'🤔',c:'#f2a516',es:'Palabras que nos sorprenden',en:'Tricky lookalike words',type:'speak',file:'palabras-sorpresa.html',A:'2027-03-08',B:'2027-03-11',
+ goals:['I can check a word’s meaning with a picture.','I can tell sopa from jabón and ropa from cuerda.'],
+ vocab:[['la sopa','soup (not soap)'],['el jabón','soap'],['la ropa','clothes (not rope)'],['la cuerda','rope'],['¿Es sopa?','Is it soup?'],['Sí, es sopa. / No, es jabón.','Yes, it’s soup. / No, it’s soap.']],
+ book:'Level 2 book: Week 19, pages 62–64.',
+ sound:'Level 2 page 64: ca, co, cu (casa, copa, cubo). Point out cubo from Lesson 2.',
+ practice:'"Don’t get tricked!" Show a picture and say a word. Students shout Sí or No, then fix it: "No, es jabón." Read the textbook story (the clothes are inside the basket) to reuse dentro.',
+ end:'🗣️ Breakout pairs with picture cards (shared screen or their own objects). A asks ¿Es sopa? B answers Sí, es sopa or No, es jabón. Present: each student tries to "trick" the class once.',
+ script:['A: ¿Es sopa?','B: No, es jabón.','A: ¿Es ropa?','B: Sí, es ropa.'],
+ fun:'Trick round: you say the wrong word on purpose. First student to catch it with "No, es ___" gets a point.',
+ grade:'Participation'},
+{n:7,emo:'🍎',c:'#7a3fa0',es:'Mi almuerzo',en:'My lunch',type:'listen',file:'mi-almuerzo.html',A:'2027-03-15',B:'2027-03-18',
+ goals:['I can identify familiar lunch foods.','I can say one food I like: Me gusta ___.'],
+ vocab:[['el almuerzo','lunch'],['el pan','bread'],['el arroz','rice'],['el queso','cheese'],['la manzana','apple'],['la sopa','soup'],['Me gusta…','I like…']],
+ book:'Grade 1 book: Week 27, pages 59–60.',
+ sound:'Level 2 page 67: que, qui (queso). Grade 1: queso → QUE-so, the u is quiet.',
+ practice:'Students build a pretend lunch: each one names a food and says Me gusta ___. Reuse picnic foods from Quarter 2 (la empanada, el mango, la piña) and Quiero… from Lesson 2.',
+ end:'🎧 Play the recording. Students answer the Microsoft Form.',
+ script:['Hola. Me llamo Tomás.','Es mi almuerzo.','Hay pan, arroz y queso.','Me gusta el arroz.','Me gusta la manzana.','¡Mmm, la sopa!'],
+ form:['What is in Tomás’s lunch? (pan, arroz, queso)','What food does he like? (el arroz)','Which fruit does he like? (la manzana)','What is la sopa? (soup)'],
+ fun:'"Lunchbox reveal": students show what they actually ate (or a snack) on camera and name it.',
+ grade:'Classwork'},
+{brk:true},
+{n:8,emo:'💬',c:'#c81d6b',es:'¿Te gusta…? + repaso',en:'Do you like…? + Q3 review',type:'speak',file:'te-gusta.html',A:'2027-04-05',B:'2027-04-08',
+ goals:['I can ask a partner ¿Te gusta ___?','I can answer Sí, me gusta / No, no me gusta.','I can present what I like for lunch.'],
+ vocab:[['¿Te gusta…?','Do you like…?'],['Sí, me gusta.','Yes, I like it.'],['No, no me gusta.','No, I don’t like it.'],['Review: playa, bolsa, ¿Qué es?, positions, almuerzo']],
+ book:'Grade 1 book: Week 27 review. Level 2 Week 18 (Nuestro picnic) for a conversation model.',
+ sound:'Review the sounds from the quarter: c, que/qui, g, ch.',
+ practice:'Warm-up after spring break: thumbs up or thumbs down for foods you show. Students say Me gusta / No me gusta.',
+ end:'🗣️ Breakout pairs interview each other about 4 foods. Back in the main room, each student presents: "Me gusta el arroz y el queso. No me gusta la sopa."',
+ script:['A: ¿Te gusta el queso?','B: Sí, me gusta.','A: ¿Te gusta la sopa?','B: No, no me gusta.'],
+ fun:'Class poll: everyone votes on camera with thumbs. Count the results in Spanish (Hay tres. Hay uno.).',
+ grade:'Participation'}
+];
+const REAL=L.filter(x=>x.n);
+
+const today=new Date().toLocaleDateString('en-CA');
+const fmt=d=>new Date(d+'T12:00').toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'});
+let cls=null;try{cls=localStorage.getItem('q3.tcls');}catch(e){}
+const found={};
+
+function nextFor(c){if(!c)return null;const up=REAL.filter(x=>x[c]>=today);return up.length?up[0].n:null;}
+function status(f){return found[f]===true?'<span class="status on">✓ on the site</span>':`<span class="status off">${esc(f)}</span>`;}
+
+function renderCal(){
+  document.querySelectorAll('.bar button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.cls===cls));
+  const nx=nextFor(cls);
+  $('cal').innerHTML=L.map(x=>{
+    if(x.brk)return `<tr><td colspan="5" class="muted">🌴 Spring break · Mar 22 – Apr 4</td></tr>`;
+    if(x.extra)return `<tr><td><i>${esc(x.es)}</i></td><td class="muted">No school</td><td>${fmt(x.B)}</td><td>🎮 Replay</td><td></td></tr>`;
+    return `<tr class="${x.n===nx?'now':''}"><td><b>${x.n}. ${esc(x.es)}</b></td><td>${fmt(x.A)}</td><td>${fmt(x.B)}</td><td>${TYPES[x.type]}</td><td>${status(x.file)}</td></tr>`;
+  }).join('');
+}
+function list(a){return `<ul>${a.map(i=>`<li>${esc(i)}</li>`).join('')}</ul>`;}
+function renderLessons(){
+  const open=new Set([...document.querySelectorAll('details.lesson[open]')].map(d=>d.dataset.n));
+  $('lessons').innerHTML=L.map(x=>{
+    if(x.brk)return `<p class="muted" style="text-align:center;font-weight:700">🌴 Spring break · Mar 22 – Apr 4</p>`;
+    if(x.extra)return `<div class="card" style="margin:14px 0"><b>${fmt(x.B)} · ${esc(x.es)}</b><br><span class="muted">${esc(x.plan)}</span></div>`;
+    const v=x.vocab.map(w=>`<span><b>${esc(w[0])}</b>${w[1]?` · ${esc(w[1])}`:''}</span>`).join('');
+    const ex=x.phr?`<div class="vocab" style="margin-top:6px">${x.phr.map(w=>`<span><b>${esc(w[0])}</b> · ${esc(w[1])}</span>`).join('')}</div>`:'';
+    const scr=x.script?`<div class="panel"><h4>${x.type==='listen'?'🎧 Recording script (draft)':'🗣️ Conversation model'} <button class="copy" data-copy="${esc(x.script.join('\n'))}">Copy</button></h4><div class="script">${x.script.map(s=>`<p>${esc(s)}</p>`).join('')}</div>
+      ${x.form?`<h4 style="margin-top:10px">Microsoft Form questions (draft)</h4><ol>${x.form.map(q=>`<li>${esc(q)}</li>`).join('')}</ol>`:''}</div>`:'';
+    return `<details class="lesson" data-n="${x.n}" style="--c:${x.c}" ${open.has(String(x.n))?'open':''}>
+      <summary><span class="chev" aria-hidden="true">▶</span><span class="emo" aria-hidden="true">${x.emo}</span>
+        <span><span class="t">${x.n}. ${esc(x.es)}</span><br><span class="d">${esc(x.en)} · A: ${fmt(x.A)} · B: ${fmt(x.B)}</span></span>
+        <span class="tag">${TYPES[x.type]}</span></summary>
+      <div class="body">
+        <div class="grid2">
+          <div class="panel"><h4>Learning goals</h4>${list(x.goals)}</div>
+          <div class="panel"><h4>Vocabulary</h4><div class="vocab">${v}</div>${ex}</div>
+        </div>
+        <div class="grid2">
+          <div class="panel"><h4>Textbook</h4>${esc(x.book)}<h4 style="margin-top:10px">Sonidos warm-up</h4>${esc(x.sound)}</div>
+          <div class="panel"><h4>Practice (30–40 min)</h4>${esc(x.practice)}<h4 style="margin-top:10px">End of class (40–50 min)</h4>${esc(x.end)}</div>
+        </div>
+        ${scr}
+        <div class="fun">⭐ <b>Engagement idea:</b> ${esc(x.fun)}</div>
+        <div class="muted">Gradelink category: <b>${esc(x.grade)}</b> · Lesson page: ${status(x.file)} ${found[x.file]===true?`· <a href="${x.file}">Open</a>`:''}</div>
+      </div></details>`;
+  }).join('');
+}
+function checkFiles(){
+  if(location.protocol==='file:')return;
+  REAL.forEach(x=>{if(found[x.file]!==undefined)return;found[x.file]='wait';
+    fetch(x.file,{method:'HEAD',cache:'no-store'}).then(r=>{found[x.file]=r.ok;if(r.ok){renderCal();renderLessons();}}).catch(()=>{found[x.file]=false;});});
+}
+document.addEventListener('click',async e=>{
+  const b=e.target.closest('.bar button');if(b){cls=b.dataset.cls;try{localStorage.setItem('q3.tcls',cls);}catch(_){}renderCal();return;}
+  const c=e.target.closest('.copy');if(c){e.preventDefault();try{await navigator.clipboard.writeText(c.dataset.copy);c.textContent='✓ Copied';}catch(_){c.textContent='Select and copy';}setTimeout(()=>c.textContent='Copy',1500);}
+});
+$('openAll').onclick=()=>document.querySelectorAll('details.lesson').forEach(d=>d.open=true);
+$('closeAll').onclick=()=>document.querySelectorAll('details.lesson').forEach(d=>d.open=false);
+renderCal();renderLessons();checkFiles();
+</script>
+</body>
+</html>
