@@ -26,7 +26,7 @@ h2{font-family:"Lilita One","Trebuchet MS",sans-serif;font-weight:400;font-size:
 .en{color:var(--muted);font-weight:400;font-size:.88em}
 .back{display:inline-block;margin-top:4px;color:var(--turq);font-weight:600}
 
-/* top bar: class picker + passport */
+/* top bar: class picker */
 .top{display:flex;flex-wrap:wrap;gap:14px;align-items:stretch;margin:18px 0 6px}
 .box{background:var(--card);border-radius:20px;box-shadow:var(--shadow);padding:14px 18px}
 .picker{flex:1 1 300px}
@@ -34,11 +34,6 @@ h2{font-family:"Lilita One","Trebuchet MS",sans-serif;font-weight:400;font-size:
 .seg{display:flex;gap:8px;flex-wrap:wrap}
 .seg button{border:3px solid var(--line);background:#fff;border-radius:999px;padding:10px 18px;font-weight:700;min-height:48px}
 .seg button[aria-pressed="true"]{border-color:var(--turq);background:var(--turq);color:#fff}
-.pass{flex:1 1 300px;display:flex;align-items:center;gap:14px}
-.pass .big{font-family:"Lilita One","Trebuchet MS",sans-serif;font-size:2.4rem;line-height:1;color:var(--rosa)}
-.pass .stamps{display:flex;gap:4px;flex-wrap:wrap;margin-top:4px}
-.pass .dot{width:24px;height:24px;border-radius:50%;border:2px dashed var(--line);display:grid;place-items:center;font-size:.8rem}
-.pass .dot.on{border:2px solid var(--ok);background:#e1f3e8;color:var(--ok);font-weight:700}
 
 /* route */
 .route{display:grid;gap:16px;position:relative}
@@ -61,8 +56,6 @@ h2{font-family:"Lilita One","Trebuchet MS",sans-serif;font-weight:400;font-size:
 a.go{display:inline-flex;align-items:center;gap:8px;text-decoration:none;background:var(--rosa);color:#fff;border-radius:999px;padding:10px 20px;font-weight:700;min-height:48px}
 a.go:hover{filter:brightness(1.08)}
 .soon{display:inline-flex;align-items:center;border-radius:999px;padding:10px 18px;font-weight:600;color:var(--muted);background:#f1e9dc;min-height:48px}
-.stamp{border:3px dashed var(--line);background:#fff;border-radius:999px;padding:8px 16px;font-weight:700;min-height:48px;margin-left:auto}
-.stamp[aria-pressed="true"]{border-style:solid;border-color:var(--ok);background:#e1f3e8;color:var(--ok)}
 .break{text-align:center;font-weight:700;color:var(--muted);background:repeating-linear-gradient(45deg,#fff 0 12px,#f6eedf 12px 24px);border-radius:18px;padding:12px}
 .extra{background:#fff;border:2px dashed var(--line);border-radius:18px;padding:10px 16px;color:var(--muted)}
 .extra b{color:var(--ink)}
@@ -80,8 +73,7 @@ details.teacher th,details.teacher td{text-align:left;padding:6px 8px;border-bot
 @media (max-width:560px){
   .stop{grid-template-columns:1fr}
   .emo{width:60px;height:60px;font-size:2rem}
-  .stamp{margin-left:0}
-}
+  }
 </style>
 </head>
 <body>
@@ -89,7 +81,6 @@ details.teacher th,details.teacher td{text-align:left;padding:6px 8px;border-bot
 <main>
   <a class="back" href="index.html">◀ Clase de español</a>
   <h1>Tercer trimestre 🏖️</h1>
-  <p class="sub">De la playa al almuerzo <span class="en">· From the beach to lunch</span></p>
 
   <div class="top">
     <div class="box picker">
@@ -97,14 +88,6 @@ details.teacher th,details.teacher td{text-align:left;padding:6px 8px;border-bot
       <div class="seg" role="group" aria-label="Choose your class">
         <button data-cls="A" aria-pressed="false">Resource A <span class="en" style="color:inherit">(lunes)</span></button>
         <button data-cls="B" aria-pressed="false">Resource B <span class="en" style="color:inherit">(jueves)</span></button>
-      </div>
-    </div>
-    <div class="box pass" aria-live="polite">
-      <div class="big" id="passNum">0/8</div>
-      <div>
-        <b>Mi pasaporte</b> <span class="en">My passport</span>
-        <div class="stamps" id="passDots" aria-hidden="true"></div>
-        <div class="note" style="margin:2px 0 0">Finish a lesson, then press <b>¡Lo hice!</b> to get a stamp.</div>
       </div>
     </div>
   </div>
@@ -159,7 +142,6 @@ const PHRASES=[
 /* ---------- storage ---------- */
 const store={get(k,d){try{const v=localStorage.getItem('q3.'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('q3.'+k,JSON.stringify(v))}catch(e){}}};
 let cls=store.get('cls',null);
-let stamps=store.get('stamps',{});
 
 /* ---------- speech ---------- */
 let esVoice=null;
@@ -197,13 +179,9 @@ function render(){
         <div class="acts">
           <span class="tag ${l.type}">${t.icon} ${t.es} <span class="en">${t.en}</span></span>
           <span class="golink" data-file="${l.file}"><span class="soon">Próximamente · Coming soon</span></span>
-          <button class="stamp" data-n="${l.n}" aria-pressed="${!!stamps[l.n]}">${stamps[l.n]?'✓ ¡Lo hice!':'¡Lo hice! <span class="en">I did it</span>'}</button>
         </div>
       </div></article>`;
   }).join('');
-  const got=REAL.filter(l=>stamps[l.n]).length;
-  $('passNum').textContent=`${got}/${REAL.length}`;
-  $('passDots').innerHTML=REAL.map(l=>`<span class="dot ${stamps[l.n]?'on':''}">${stamps[l.n]?'✓':l.n}</span>`).join('');
   checkFiles();
 }
 $('phrases').innerHTML=PHRASES.map(p=>`<button class="phrase" data-say="${esc(p.es)}"><span style="font-size:1.8rem" aria-hidden="true">${p.emo}</span><span><b>${esc(p.es)}</b><span class="en">${esc(p.en)}</span></span><span class="sp" style="margin-left:auto" aria-hidden="true">🔊</span></button>`).join('');
@@ -223,8 +201,6 @@ function checkFiles(){
 document.addEventListener('click',e=>{
   const s=e.target.closest('[data-say]');if(s){speak(s.dataset.say);return;}
   const c=e.target.closest('.seg button');if(c){cls=c.dataset.cls;store.set('cls',cls);render();return;}
-  const st=e.target.closest('.stamp');if(st){const n=st.dataset.n;stamps[n]=!stamps[n];if(!stamps[n])delete stamps[n];store.set('stamps',stamps);render();
-    const again=document.querySelector(`.stamp[data-n="${n}"]`);if(again)again.focus();}
 });
 render();
 </script>
